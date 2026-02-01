@@ -1,0 +1,177 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Prospect model - stores individual prospects to contact
+model Prospect {
+  id          String   @id @default(uuid())
+  email       String   @unique
+  firstName   String?
+  lastName    String?
+  company     String?
+  jobTitle    String?
+  location    String?
+  companySize CompanySize?
+  sector      String?
+
+  // Custom fields for additional data
+  customFields Json?
+
+  // Status tracking
+  status      ProspectStatus @default(ACTIVE)
+  unsubscribed Boolean @default(false)
+
+  // Metadata
+  source      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  emailLogs   EmailLog[]
+  campaignProspects CampaignProspect[]
+
+  @@index([status])
+  @@index([jobTitle])
+  @@index([location])
+  @@index([sector])
+  @@index([companySize])
+}
+
+// Campaign model - email campaigns
+model Campaign {
+  id          String   @id @default(uuid())
+  name        String
+  subject     String
+  bodyHtml    String
+  bodyText    String?
+
+  // Targeting criteria (stored as JSON for flexibility)
+  targetCriteria Json?
+
+  // Campaign settings
+  dailyLimit  Int      @default(300)
+  status      CampaignStatus @default(DRAFT)
+
+  // Scheduling
+  startDate   DateTime?
+  endDate     DateTime?
+
+  // Metadata
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  emailLogs   EmailLog[]
+  campaignProspects CampaignProspect[]
+
+  @@index([status])
+}
+
+// Junction table for campaigns and prospects
+model CampaignProspect {
+  id          String   @id @default(uuid())
+  campaignId  String
+  prospectId  String
+
+  status      CampaignProspectStatus @default(PENDING)
+  scheduledFor DateTime?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  campaign    Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  prospect    Prospect @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, prospectId])
+  @@index([status])
+  @@index([scheduledFor])
+}
+
+// Email log - tracks all sent emails
+model EmailLog {
+  id          String   @id @default(uuid())
+  campaignId  String
+  prospectId  String
+
+  // Email details
+  subject     String
+  bodyHtml    String
+  bodyText    String?
+
+  // Delivery status
+  status      EmailStatus @default(PENDING)
+  sentAt      DateTime?
+  deliveredAt DateTime?
+  openedAt    DateTime?
+  clickedAt   DateTime?
+  bouncedAt   DateTime?
+  errorMessage String?
+
+  // Tracking
+  opens       Int      @default(0)
+  clicks      Int      @default(0)
+
+  // Metadata
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  campaign    Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  prospect    Prospect @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([sentAt])
+  @@index([campaignId])
+  @@index([prospectId])
+}
+
+// Enums
+enum ProspectStatus {
+  ACTIVE
+  INACTIVE
+  BOUNCED
+  COMPLAINED
+}
+
+enum CompanySize {
+  SMALL       // 1-50
+  MEDIUM      // 51-200
+  LARGE       // 201-1000
+  ENTERPRISE  // 1000+
+}
+
+enum CampaignStatus {
+  DRAFT
+  SCHEDULED
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+enum CampaignProspectStatus {
+  PENDING
+  SCHEDULED
+  SENT
+  FAILED
+  SKIPPED
+}
+
+enum EmailStatus {
+  PENDING
+  QUEUED
+  SENDING
+  SENT
+  DELIVERED
+  OPENED
+  CLICKED
+  BOUNCED
+  FAILED
+}
