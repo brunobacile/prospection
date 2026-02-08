@@ -1,12 +1,22 @@
 ## INTERFACES À CRÉER DANS AIRTABLE OMNI
 
-### 1. Dashboard CRM
+### 1. Dashboard CRM (interface principale avec formulaires de saisie rapide)
 
 Crée une interface Dashboard CRM avec :
+
+SECTION HAUT — Saisie rapide :
+- Un bouton "Nouvelle entreprise" qui ouvre un formulaire pré-rempli avec les champs : Nom, Secteur, Ville, Téléphone, Email, Statut (défaut = Prospect)
+- Un bouton "Nouveau contact" qui ouvre un formulaire pré-rempli avec les champs : Prénom, Nom, Email, Téléphone, Poste, Entreprise (sélection parmi les entreprises existantes), Source, Statut (défaut = Nouveau)
+- Un bouton "Nouvelle affaire" qui ouvre un formulaire pré-rempli avec les champs : Titre, Montant, Étape (défaut = Prospection), Entreprise (sélection), Contact (sélection), Date de clôture prévue
+- Un bouton "Nouvelle activité" qui ouvre un formulaire avec les champs : Sujet, Type, Contact (sélection), Affaire (sélection), Description
+
+SECTION MILIEU — Compteurs et graphiques :
 - Un compteur du nombre d'entreprises groupées par Statut (Prospect, Client, Partenaire, Inactif)
 - Un graphique en barres du montant total des Affaires par Étape (Prospection, Qualification, Proposition, Négociation, Gagné, Perdu)
 - Un compteur du nombre total d'affaires en cours (Étape différente de Gagné et Perdu)
 - Un compteur du montant total pondéré (Montant × Probabilité) des affaires en cours
+
+SECTION BAS — Activités récentes :
 - Une liste des 10 dernières activités triées par date décroissante
 - Une liste des 5 prochaines affaires par date de clôture prévue
 
