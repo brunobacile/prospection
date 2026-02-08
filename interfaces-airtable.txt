@@ -1,0 +1,60 @@
+## INTERFACES À CRÉER DANS AIRTABLE OMNI
+
+### 1. Dashboard CRM
+
+Crée une interface Dashboard CRM avec :
+- Un compteur du nombre d'entreprises groupées par Statut (Prospect, Client, Partenaire, Inactif)
+- Un graphique en barres du montant total des Affaires par Étape (Prospection, Qualification, Proposition, Négociation, Gagné, Perdu)
+- Un compteur du nombre total d'affaires en cours (Étape différente de Gagné et Perdu)
+- Un compteur du montant total pondéré (Montant × Probabilité) des affaires en cours
+- Une liste des 10 dernières activités triées par date décroissante
+- Une liste des 5 prochaines affaires par date de clôture prévue
+
+### 2. Pipeline commercial
+
+Crée une interface Pipeline commercial avec :
+- Une vue Kanban des Affaires groupées par le champ Étape
+- Colonnes dans cet ordre : Prospection → Qualification → Proposition → Négociation → Gagné → Perdu
+- Sur chaque carte afficher : Titre, Montant (€), Entreprise liée, Contact lié, Date de clôture prévue
+- Possibilité de glisser-déposer une affaire d'une étape à l'autre
+- Filtre rapide pour masquer les affaires Gagné/Perdu si besoin
+
+### 3. Fiche Entreprise
+
+Crée une interface Fiche Entreprise avec :
+- Une vue liste des Entreprises dans un panneau latéral gauche avec recherche et filtre par Statut
+- En cliquant sur une entreprise, afficher dans le panneau principal :
+  - Informations générales : Nom, Secteur, Taille, Statut, CA estimé, Site web, Téléphone, Email, Adresse complète
+  - Liste des Contacts liés à cette entreprise (Prénom, Nom, Poste, Email, Téléphone, Statut)
+  - Liste des Affaires liées (Titre, Montant, Étape, Date de clôture prévue)
+  - Historique des Activités liées aux contacts de cette entreprise (Sujet, Type, Date, Fait)
+  - Champ Notes en bas
+
+### 4. Suivi Contacts
+
+Crée une interface Suivi Contacts avec :
+- Une vue galerie des Contacts
+- Sur chaque carte afficher : Prénom + Nom, Poste, Entreprise liée, Email, Téléphone, Statut, Source
+- Filtre par Statut (Nouveau, Contacté, Qualifié, Non intéressé)
+- Filtre par Source (LinkedIn, Site web, Salon, Recommandation, Cold email, Autre)
+- Tri par défaut : Dernier contact décroissant (les plus anciens contacts en dernier)
+- Code couleur sur le statut : Nouveau = bleu, Contacté = orange, Qualifié = vert, Non intéressé = gris
+
+### 5. Mes Tâches
+
+Crée une interface Mes Tâches avec :
+- Une vue liste des Activités filtrée sur Fait = décoché (tâches non terminées uniquement)
+- Colonnes affichées : Sujet, Type, Date, Contact lié, Affaire liée, Description
+- Tri par défaut : Date croissante (les plus urgentes en premier)
+- Filtre rapide par Type (Appel, Email, Réunion, Note, Tâche)
+- Possibilité de cocher Fait directement depuis la liste pour marquer une tâche comme terminée
+- Grouper par Type pour avoir une vue organisée
+
+### 6. Rapport de prospection
+
+Crée une interface Rapport de prospection avec :
+- Nombre de nouveaux contacts ajoutés ce mois
+- Nombre d'activités réalisées cette semaine groupées par Type
+- Taux de conversion : nombre d'affaires Gagné / nombre total d'affaires clôturées (Gagné + Perdu)
+- Montant total des affaires gagnées ce mois
+- Graphique d'évolution du pipeline : montant total par Étape sur les 3 derniers mois
